@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Marwan Tinhougga">
+<meta property="og:description" content="Acteur, réalisateur, scénariste. Bande démo, filmographie et contact.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marwantinhougga.com/">
+<meta property="og:image" content="https://marwantinhougga.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marwantinhougga.com/assets/og.jpg">
+<link rel="canonical" href="https://marwantinhougga.com/">
+<meta name="theme-color" content="#15241d">
+<title>Marwan Tinhougga</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Marwan Tinhougga, acteur, réalisateur et scénariste. Bande démo, filmographie, book et contact agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout : une fiche de casting en vert de la carte de visite. Photo + nom d'abord, bande démo juste dessous, filmo présentée comme un générique. */
+:root {
+  --green-900: #15241d;
+  --green-800: #1d3128;
+  --green-700: #27402f;
+  --line: #3b5444;
+  --gold: #c9a86a;
+  --gold-soft: #a88c58;
+  --cream: #f3efe6;
+  --muted: #a9b7ad;
+  --display: "Josefin Sans", "Futura", "Century Gothic", system-ui, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { background: var(--green-900); color: var(--cream); font: 400 1rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--green-900); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.label { font: 600 .74rem/1 var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1.05; }
+section { padding-block: clamp(56px, 9vw, 104px); border-top: 1px solid var(--line); }
+.section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(28px, 4vw, 44px); }
+
+/* En-tête */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--green-900) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: auto; height: 28px; display: block; }
+.brand span { font: 400 .9rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; padding-top: 3px; }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { font: 400 .78rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding-top: 3px; transition: color .2s; }
+.nav a:hover { color: var(--cream); }
+
+.menu-btn { display: none; margin-left: 14px; background: none; border: 1px solid var(--gold); color: var(--gold); font: 600 .74rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; padding: 10px 12px 8px; cursor: pointer; }
+.menu-panel { display: none; }
+.to-top { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 44px; height: 44px; border: 1px solid var(--gold); background: var(--green-900); color: var(--gold); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.to-top.on { opacity: 1; pointer-events: auto; }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .menu-btn { margin-left: auto; }
+  .menu-btn { display: inline-block; }
+  .menu-panel.open { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding: 8px 16px 16px; }
+  .menu-panel a { font: 400 .95rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--cream); padding: 15px 0 12px; border-bottom: 1px solid var(--line); }
+}
+
+/* Vie : grain, clap, apparitions */
+body::after { content: ""; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .5s steps(4) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} 100%{transform:translate(1%,3%)} }
+.clap { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; pointer-events: none; }
+.clap svg { filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); overflow: visible; }
+.clap.go { display: flex; animation: clapOut .4s ease-in 1.05s forwards; }
+.clap.go svg { opacity: 0; animation: clapIn .35s ease-out .05s forwards, shake .2s ease-out .85s; }
+@keyframes clapIn { from { opacity: 0; transform: rotate(-8deg) scale(.85); } to { opacity: 1; transform: rotate(-8deg); } }
+.menu-panel.open { animation: curtain .5s cubic-bezier(.2,.7,.2,1); }
+@keyframes curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Entrée : mise au point + Moteur/Action */
+.clap.go { flex-direction: column; }
+.clap-txt { position: relative; height: 1.6rem; width: 100%; margin-top: 6px; text-align: center; font: 600 1rem/1 var(--display); letter-spacing: .4em; color: var(--cream); text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+.clap-txt span { opacity: 0; display: inline-block; }
+.clap.go .clap-txt .t1 { animation: txtIn .3s ease-out .15s forwards, txtOut .2s ease-in .75s forwards; }
+.clap.go .clap-txt .t2 { position: absolute; left: 0; right: 0; color: var(--gold); font-size: 1.5rem; animation: txtPop .3s cubic-bezier(.2,1.6,.4,1) .85s forwards; }
+@keyframes txtIn { to { opacity: 1; } } @keyframes txtOut { to { opacity: 0; } }
+@keyframes txtPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+.focus-pull > :not(.clap):not(.rideau):not(script):not(svg) { animation: focusPull .95s cubic-bezier(.3,.6,.2,1) both; }
+@keyframes focusPull { 0%, 70% { filter: blur(9px) brightness(.7); } 100% { filter: none; } }
+/* Nom qui s'allume */
+h1 .ch { opacity: .15; transition: opacity .25s, text-shadow .6s; }
+h1 .ch.on { opacity: 1; text-shadow: 0 0 18px rgba(201,168,106,.55); }
+h1 .ch.on.done { text-shadow: none; }
+.film-info strong { font-variant-numeric: tabular-nums; }
+/* Book planche contact */
+.book { counter-reset: frame; }
+.book > a { position: relative; counter-increment: frame; }
+.book > a::after { content: counter(frame, decimal-leading-zero) "A"; position: absolute; left: 6px; bottom: 5px; font: 600 .62rem/1 'Courier New', monospace; color: #e7b04a; letter-spacing: .08em; text-shadow: 0 1px 2px #000; pointer-events: none; }
+.book > a.pick::before { content: ""; position: absolute; inset: 6%; border: 3px solid #d2232a; border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%; transform: rotate(-4deg); z-index: 2; pointer-events: none; opacity: .85; }
+/* Curseur viseur (ordinateur) */
+.vf { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .vf { display: block; position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 70; pointer-events: none; opacity: 0; transition: width .25s, height .25s, opacity .2s;
+    --g: var(--gold);
+    background: linear-gradient(var(--g),var(--g)) 0 0/10px 2px, linear-gradient(var(--g),var(--g)) 0 0/2px 10px, linear-gradient(var(--g),var(--g)) 100% 0/10px 2px, linear-gradient(var(--g),var(--g)) 100% 0/2px 10px, linear-gradient(var(--g),var(--g)) 0 100%/10px 2px, linear-gradient(var(--g),var(--g)) 0 100%/2px 10px, linear-gradient(var(--g),var(--g)) 100% 100%/10px 2px, linear-gradient(var(--g),var(--g)) 100% 100%/2px 10px; background-repeat: no-repeat; }
+  .vf.on { opacity: 1; } .vf.big { width: 70px; height: 52px; }
+  .vf.big::after { content: "\25CF  REC"; position: absolute; top: -16px; left: 0; font: 600 9px/1 var(--display); letter-spacing: .15em; color: #e0333b; }
+}
+/* Menus testables */
+.hud, .cs { display: none; }
+@media (max-width: 760px) {
+  [data-menu] .menu-panel.open { position: absolute; top: 60px; left: 0; right: 0; height: calc(100dvh - 60px); overflow: auto; z-index: 30; padding: 24px 24px 40px; }
+  [data-menu="6"] .menu-panel.open { background: var(--green-900); }
+  [data-menu="1"] .menu-panel.open { background: rgba(10,16,13,.97); animation: vfIn .45s ease-out; }
+  [data-menu="1"] .menu-panel.open::before { content: ""; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; pointer-events: none; --w: #fff;
+    background: linear-gradient(var(--w),var(--w)) 0 0/24px 2px, linear-gradient(var(--w),var(--w)) 0 0/2px 24px, linear-gradient(var(--w),var(--w)) 100% 0/24px 2px, linear-gradient(var(--w),var(--w)) 100% 0/2px 24px, linear-gradient(var(--w),var(--w)) 0 100%/24px 2px, linear-gradient(var(--w),var(--w)) 0 100%/2px 24px, linear-gradient(var(--w),var(--w)) 100% 100%/24px 2px, linear-gradient(var(--w),var(--w)) 100% 100%/2px 24px; background-repeat: no-repeat; }
+  [data-menu="1"] .menu-panel.open .hud { display: flex; }
+  .hud { justify-content: space-between; font: 600 .7rem/1 'Courier New', monospace; color: #fff; letter-spacing: .1em; margin: 6px 6px 18px; }
+  .hud .rec::before { content: "\25CF"; color: #e0333b; margin-right: 6px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes vfIn { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+  [data-menu="1"] .menu-panel.open a { border-bottom-color: rgba(255,255,255,.12); margin: 0 6px; }
+
+  [data-menu="2"] .menu-panel.open { background: #0d0d0d; padding-left: 50px; padding-right: 50px; animation: reel .6s cubic-bezier(.2,.7,.2,1); }
+  [data-menu="2"] .menu-panel.open::before, [data-menu="2"] .menu-panel.open::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: repeating-linear-gradient(to bottom, transparent 0 8px, #e9e2d0 8px 20px, transparent 20px 30px); animation: perf .6s linear; }
+  [data-menu="2"] .menu-panel.open::before { left: 14px; } [data-menu="2"] .menu-panel.open::after { right: 14px; }
+  [data-menu="2"] .menu-panel.open a { border: 3px solid #2a2a2a; background: #1a1a1a; margin-bottom: 10px; padding: 18px 14px 14px; }
+  @keyframes reel { from { transform: translateY(-100%); } to { transform: none; } }
+  @keyframes perf { from { background-position: 0 -120px; } to { background-position: 0 0; } }
+
+  [data-menu="3"] .menu-panel.open { background: #000; text-align: center; justify-content: center; }
+  [data-menu="3"] .menu-panel.open a { border: 0; font-size: 1.05rem; padding: 12px 0; animation: credits 1s cubic-bezier(.2,.7,.2,1) both !important; }
+  [data-menu="3"] .menu-panel.open a small { color: #888; }
+  @keyframes credits { from { opacity: 0; transform: translateY(60vh); } to { opacity: 1; transform: none; } }
+
+  [data-menu="4"] .menu-panel.open { background: #f1ebdc; animation: paper .45s cubic-bezier(.2,.7,.2,1); }
+  [data-menu="4"] .menu-panel.open .cs { display: block; font: 600 .7rem/1.5 'Courier New', monospace; color: #444; border-bottom: 2px solid #222; padding-bottom: 10px; margin-bottom: 6px; letter-spacing: .05em; }
+  .cs b { display: block; font-size: 1rem; color: #111; letter-spacing: .12em; }
+  [data-menu="4"] .menu-panel.open a { color: #111; border-bottom: 1px dashed #999; font-family: 'Courier New', monospace; font-weight: 700; display: grid; grid-template-columns: 4.6em 1fr; align-items: baseline; }
+  [data-menu="4"] .menu-panel.open a small { font-size: 0; margin: 0; }
+  [data-menu="4"] .menu-panel.open a small::before { content: attr(data-t); font-size: .8rem; color: #b0242b; letter-spacing: .05em; }
+  @keyframes paper { from { transform: translateY(30px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  [data-menu="5"] .menu-panel.open { background: #000 radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255,236,190,.22), transparent 70%) no-repeat center; animation: spot .9s ease-out; }
+  [data-menu="5"] .menu-panel.open a { border-bottom-color: rgba(255,255,255,.08); text-align: center; }
+  @keyframes spot { 0% { background-size: 5% 5%; } 100% { background-size: 100% 100%; } }
+}
+.mtest { position: fixed; left: 8px; bottom: 8px; z-index: 80; display: flex; gap: 4px; background: rgba(0,0,0,.85); padding: 6px; border: 1px solid var(--gold); font: 600 11px/1 var(--display); color: var(--gold); align-items: center; }
+.mtest button { background: none; border: 1px solid var(--gold); color: var(--gold); width: 26px; height: 26px; font: inherit; cursor: pointer; }
+.mtest button.on { background: var(--gold); color: #111; }
+
+
+/* Menu : mise au point (site flouté derrière) */
+.top:has(.menu-panel.open) { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--green-900); }
+@media (max-width: 760px) {
+  [data-menu="flou"] .menu-panel.open { background: rgba(14,24,19,.35); -webkit-backdrop-filter: blur(6px) brightness(.8); backdrop-filter: blur(6px) brightness(.8); animation: defocus .55s cubic-bezier(.3,.6,.2,1) both; }
+  [data-menu="flou"] .menu-panel.open a { border-bottom-color: rgba(255,255,255,.14); text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  @keyframes defocus { from { -webkit-backdrop-filter: blur(0) brightness(1); backdrop-filter: blur(0) brightness(1); background: rgba(14,24,19,0); } to { -webkit-backdrop-filter: blur(6px) brightness(.8); backdrop-filter: blur(6px) brightness(.8); background: rgba(14,24,19,.35); } }
+}
+
+/* REC + viseur dans le menu flou */
+@media (max-width: 760px) {
+  [data-menu="flou"] .menu-panel.open .hud { display: flex; }
+  [data-menu="flou"] .menu-panel.open::before { content: ""; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; pointer-events: none; --w: rgba(255,255,255,.9);
+    background: linear-gradient(var(--w),var(--w)) 0 0/24px 2px, linear-gradient(var(--w),var(--w)) 0 0/2px 24px, linear-gradient(var(--w),var(--w)) 100% 0/24px 2px, linear-gradient(var(--w),var(--w)) 100% 0/2px 24px, linear-gradient(var(--w),var(--w)) 0 100%/24px 2px, linear-gradient(var(--w),var(--w)) 0 100%/2px 24px, linear-gradient(var(--w),var(--w)) 100% 100%/24px 2px, linear-gradient(var(--w),var(--w)) 100% 100%/2px 24px; background-repeat: no-repeat; }
+  [data-menu="flou"] .menu-panel.open a { margin: 0 6px; }
+}
+/* Cercle rouge qui se balade */
+.js .book > a.pick::before { clip-path: inset(0 100% 0 0); transition: clip-path .9s ease, opacity .6s ease; opacity: 0; }
+.js .book > a.pick.draw::before { clip-path: inset(0 0 0 0); opacity: .85; }
+.cv-btn { margin-top: 18px; width: 100%; }
+.clap svg { width: min(78vw, 320px); transform: rotate(-8deg); }
+.clap .arm { transform-origin: 8px 40px; transform: rotate(-28deg); }
+.clap.go .arm { animation: snap .3s cubic-bezier(.6,0,.9,.4) .55s forwards; }
+
+@keyframes snap { to { transform: rotate(0deg); } }
+@keyframes shake { 0%{transform:rotate(-8deg)} 30%{transform:rotate(-6deg) translateY(5px) scale(1.03)} 100%{transform:rotate(-8deg)} }
+@keyframes clapOut { to { opacity: 0; } }
+.menu-panel.open a { opacity: 0; animation: rollIn .45s ease-out forwards; }
+.menu-panel.open a:nth-child(1){animation-delay:.05s}.menu-panel.open a:nth-child(2){animation-delay:.1s}.menu-panel.open a:nth-child(3){animation-delay:.15s}.menu-panel.open a:nth-child(4){animation-delay:.2s}.menu-panel.open a:nth-child(5){animation-delay:.25s}.menu-panel.open a:nth-child(6){animation-delay:.3s}.menu-panel.open a:nth-child(7){animation-delay:.35s}
+.menu-panel a small { display: block; font-size: .62rem; letter-spacing: .3em; color: var(--gold); margin-bottom: 7px; }
+@keyframes rollIn { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .book img { filter: grayscale(1) brightness(.7); transition: filter 1.4s ease .2s; }
+@media (hover: none) { .js .book > a.in img { filter: none; } }
+@media (hover: hover) { .book img:hover { filter: none; transition-delay: 0s; transition-duration: .6s; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 14px 24px 11px; font: 600 .8rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gold); color: var(--green-900); background: var(--gold); cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--gold); }
+.btn.ghost { background: transparent; color: var(--gold); }
+.btn.ghost:hover { background: var(--gold); color: var(--green-900); }
+.btn.small { min-height: 40px; padding: 11px 16px 9px; }
+@media (max-width: 760px) { .nav a:not(.keep) { display: none; } .brand span { display: none; } }
+
+/* Ouverture */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 72px); align-items: end; padding-block: clamp(32px, 6vw, 80px); }
+.hero-text { display: flex; flex-direction: column; gap: 26px; min-width: 0; padding-bottom: 12px; }
+.hero h1 { display: flex; flex-direction: column; line-height: .95; text-transform: uppercase; }
+.hero h1 .first { color: var(--gold); font-size: clamp(2.3rem, 4.9vw, 4.1rem); letter-spacing: .1em; font-weight: 300; }
+.hero h1 .last { font-size: clamp(2.6rem, 5.6vw, 4.6rem); letter-spacing: .03em; }
+.roles { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 .9rem/1 var(--display); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.roles span + span::before { content: "·"; color: var(--gold); margin-right: 16px; }
+.hero-lede { max-width: 46ch; color: var(--muted); margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; background: var(--green-800); overflow: hidden; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.portrait::after { content: ""; position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); pointer-events: none; }
+.portrait figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px 14px 10px; background: linear-gradient(transparent, rgba(10,18,14,.85)); font: 400 .7rem/1.3 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--cream); }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 20px; }
+  .portrait { order: -1; aspect-ratio: 1 / 1; }
+  .hero-text { gap: 20px; }
+  .roles { font-size: .74rem; letter-spacing: .14em; gap: 6px 10px; }
+  .roles span + span::before { margin-right: 10px; }
+}
+
+/* Vidéos */
+.video { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; background: radial-gradient(120% 90% at 30% 20%, var(--green-700), var(--green-900)); border: 1px solid var(--line); overflow: hidden; text-decoration: none; }
+.video .poster { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.55); transition: transform .5s, filter .3s; }
+.video:hover .poster { transform: scale(1.03); filter: brightness(.7); }
+.video .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.video .play i { width: 76px; height: 76px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; transition: background .2s; }
+.video:hover .play i { background: var(--gold); }
+.video .play i::before { content: ""; border-left: 18px solid var(--gold); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; transition: border-color .2s; }
+.video:hover .play i::before { border-left-color: var(--green-900); }
+.video .meta { position: absolute; left: 0; bottom: 0; right: 0; padding: 28px 18px 14px; background: linear-gradient(transparent, rgba(10,18,14,.92)); display: flex; justify-content: space-between; gap: 12px; font: 400 .74rem/1.2 var(--display); letter-spacing: .2em; text-transform: uppercase; }
+.video .meta b { font-weight: 600; color: var(--gold); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Filmographie façon générique */
+.credits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 64px); }
+.credit-group { min-width: 0; }
+.credit-group h3 { font-size: .8rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); padding-bottom: 14px; border-bottom: 1px solid var(--gold-soft); margin-bottom: 4px; }
+.credit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+.credit .title { font: 400 1.18rem/1.2 var(--display); letter-spacing: .03em; }
+.credit .title small { font-size: .78rem; color: var(--muted); letter-spacing: .12em; margin-left: 6px; text-transform: uppercase; }
+.credit .who { grid-column: 1; color: var(--muted); font-size: .9rem; }
+.credit .where { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+.credit-group h3.sub { margin-top: 36px; }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; border: 1px solid var(--gold-soft); padding: 18px 20px 14px; margin-bottom: clamp(28px, 4vw, 44px); }
+.soon-items { display: flex; flex-wrap: wrap; gap: 14px 40px; min-width: 0; }
+.soon-items div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.soon-items b { font: 400 1.15rem/1.2 var(--display); letter-spacing: .03em; }
+.soon-items .role { color: var(--gold); font-size: .9rem; }
+.soon-items .who { flex-basis: 100%; color: var(--muted); font-size: .82rem; }
+@media (max-width: 760px) {
+  .credits { grid-template-columns: 1fr; gap: 36px; }
+  .credit { grid-template-columns: 1fr; }
+  .credit { padding: 12px 0 10px; gap: 2px; }
+  .credit .title { font-size: 1.05rem; }
+  .credit .who { font-size: .82rem; }
+  .credit .where { grid-column: 1; grid-row: auto; text-align: left; font-size: .74rem; }
+  .credit .where br { display: none; }
+  .credits .credit .where .dot { display: inline; }
+  .sheet dl div { grid-template-columns: 1fr; gap: 2px; }
+}
+.credit .where .dot { display: none; font-style: normal; }
+.credit.has-poster { grid-template-columns: 46px minmax(0, 1fr) auto; column-gap: 16px; }
+.credit.has-poster .poster { grid-row: 1 / span 2; width: 46px; height: 62px; object-fit: cover; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.35); filter: saturate(.85); transition: transform .3s, filter .3s; }
+.credit.has-poster:hover .poster { transform: scale(1.08); filter: none; }
+.credit.has-poster .who { grid-column: 2; }
+.credit.has-poster .where { grid-column: 3; }
+@media (max-width: 720px) { .credit.has-poster { grid-template-columns: 40px minmax(0,1fr); } .credit.has-poster .poster { width: 40px; height: 54px; grid-row: 1 / span 3; } .credit.has-poster .where { grid-column: 2; } }
+
+
+/* Réalisation */
+.film { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.film-info { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.film-info h3 { font-size: clamp(2rem, 4vw, 2.6rem); text-transform: uppercase; letter-spacing: .06em; line-height: 1; }
+.film-info p { margin: 0; color: var(--muted); max-width: 52ch; }
+.film-roles { display: flex; flex-wrap: wrap; gap: 8px; }
+.film-roles span { border: 1px solid var(--line); padding: 7px 10px 5px; font: 400 .72rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; }
+.laurels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.laurels div { background: var(--green-900); padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+.laurels strong { font: 300 2.4rem/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.laurels span { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+.laurels .wide { grid-column: 1 / -1; }
+.laurels .wide strong { font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.film-info .aka { font: 400 .78rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-top: -10px; }
+.palmares, .dev { margin-top: clamp(32px, 5vw, 52px); }
+.palmares h3, .dev h3 { font-size: .8rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); padding-bottom: 14px; border-bottom: 1px solid var(--gold-soft); }
+.palmares ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 64px); }
+.palmares li { padding: 12px 0 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; display: flex; flex-direction: column; gap: 2px; }
+.palmares li b { color: var(--cream); font: 400 1.02rem/1.25 var(--display); letter-spacing: .03em; }
+.palmares p { color: var(--muted); font-size: .88rem; margin: 16px 0 0; max-width: 80ch; }
+.dev ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 40px); }
+.dev li { padding: 16px 0 12px; color: var(--muted); font-size: .9rem; display: flex; flex-direction: column; gap: 6px; }
+.dev li b { color: var(--cream); font: 400 1.2rem/1.2 var(--display); }
+.dev li span { color: var(--gold); font: 400 .7rem/1.2 var(--display); letter-spacing: .18em; text-transform: uppercase; }
+@media (max-width: 760px) { .film { grid-template-columns: 1fr; } .palmares ul, .dev ul { grid-template-columns: 1fr; } }
+
+/* Book */
+.book { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.book a { display: block; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--green-800); }
+.book img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transition: transform .5s; }
+.book a:hover img { transform: scale(1.04); }
+.book-note { margin-top: 16px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 760px) { .book { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* Festivals */
+.fest { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px; }
+.fest figure { margin: 0; position: relative; overflow: hidden; background: var(--green-800); max-width: 100%; }
+.fest figure:first-child { grid-row: span 2; }
+.fest figure:not(:first-child) { aspect-ratio: 4 / 3; }
+.fest figure:first-child img { position: absolute; inset: 0; }
+.fest img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fest figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; background: linear-gradient(transparent, rgba(10,18,14,.88)); font: 400 .7rem/1.4 var(--display); letter-spacing: .18em; text-transform: uppercase; }
+.fest figcaption small { display: block; letter-spacing: .06em; text-transform: none; color: var(--muted); font-family: var(--body); }
+.fest-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 18px; }
+.fest-head h3 { font-size: clamp(1.3rem, 3vw, 1.7rem); letter-spacing: .04em; }
+.fest-head span { color: var(--muted); font-size: .9rem; }
+.fest-head .prize { color: var(--gold); font-weight: 600; }
+.fest + .fest-head { margin-top: clamp(40px, 6vw, 64px); }
+@media (max-width: 760px) { .fest { grid-template-columns: 1fr; } .fest figure:first-child { grid-row: auto; } .fest figure { aspect-ratio: 3 / 2; } }
+
+/* À propos + fiche */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+.bio p { margin: 0 0 1.1em; max-width: 62ch; font-size: 1.06rem; }
+.bio p:first-child::first-line { color: var(--gold); }
+.sheet { border: 1px solid var(--line); align-self: start; }
+.sheet h3 { font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); padding: 16px 18px 13px; border-bottom: 1px solid var(--line); }
+.sheet dl { margin: 0; }
+.sheet dl div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 11px 18px 9px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.sheet dl div:last-child { border-bottom: 0; }
+.sheet dt { color: var(--muted); }
+.sheet dd { margin: 0; }
+.sheet .todo { color: var(--gold-soft); font-style: italic; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+
+/* Contact */
+.contact { background: var(--green-800); }
+.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); background: var(--green-900); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card.agent { border-color: var(--gold-soft); }
+.card h3 { font-size: 1.5rem; letter-spacing: .04em; }
+.card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 10px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.line a { text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
+.line a:hover { color: var(--gold); }
+.copy { background: none; border: 1px solid var(--line); color: var(--muted); font: 400 .68rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase; padding: 8px 10px 6px; cursor: pointer; }
+.copy:hover { color: var(--cream); border-color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+footer { padding-block: 28px 36px; color: var(--muted); font-size: .8rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+<script>
+(function(){
+var M=matchMedia('(prefers-reduced-motion: reduce)').matches, root=document.documentElement;
+var q=new URLSearchParams(location.search), mv=q.get('menu');
+try{ if(mv) localStorage.setItem('menu',mv); mv=mv||localStorage.getItem('menu'); }catch(e){}
+mv='flou'; root.setAttribute('data-menu', mv);
+var first=true; try{ var nv=performance.getEntriesByType('navigation')[0]; first=!(nv&&nv.type==='back_forward'); }catch(e){}
+window.__first=first; if(!first) root.classList.add('no-intro');
+addEventListener('DOMContentLoaded',function(){
+  if(!M&&first){ requestAnimationFrame(function(){requestAnimationFrame(function(){ if(window.__startIntro) window.__startIntro(); });}); document.body.classList.add('focus-pull'); setTimeout(function(){document.body.classList.remove('focus-pull');},1300); }
+  var h=document.querySelector('h1');
+  if(h&&!M&&first){ var all=[]; h.querySelectorAll(':scope > span').forEach(function(sp){ var t=sp.textContent; sp.textContent=''; for(var i=0;i<t.length;i++){ var c=document.createElement('span'); c.className='ch'; c.textContent=t[i]; sp.appendChild(c); all.push(c);} });
+    all.forEach(function(c,i){ setTimeout(function(){c.classList.add('on');},1000+i*55); }); setTimeout(function(){all.forEach(function(c){c.classList.add('done');});},1000+all.length*55+700); }
+  if('IntersectionObserver' in window&&!M){ var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target); var el=e.target,n=+el.dataset.n,t0=performance.now(); (function step(t){ var k=Math.min(1,Math.max(0,(t-t0)/1400)); el.textContent=Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); })(t0); });},{threshold:.6});
+    document.querySelectorAll('.film-info strong').forEach(function(s){ var n=parseInt(s.textContent,10); if(!isNaN(n)){ s.dataset.n=n; s.textContent='0'; io.observe(s);} }); }
+  var bk=[].slice.call(document.querySelectorAll('.book > a')), cur=null; bk.forEach(function(a){a.classList.add('pick');});function circ(){ var vis=bk.filter(function(a){var r=a.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}); var pool=(vis.length?vis:bk).filter(function(a){return a!==cur;}); if(!pool.length) return; if(cur) cur.classList.remove('draw'); cur=pool[Math.floor(Math.random()*pool.length)]; var c=cur; setTimeout(function(){ if(c===cur) c.classList.add('draw'); },700); }if(bk.length&&!M){ setTimeout(circ,1500); setInterval(circ,10000); }
+  var v=document.createElement('div'); v.className='vf'; document.body.appendChild(v);
+  addEventListener('mousemove',function(e){ var big=!!(e.target.closest&&e.target.closest('img,iframe,video')); v.classList.toggle('big',big); var w=big?70:34,hh=big?52:34; v.style.transform='translate('+(e.clientX-w/2)+'px,'+(e.clientY-hh/2)+'px)'; v.classList.add('on'); },{passive:true});
+  document.addEventListener('mouseleave',function(){v.classList.remove('on');});
+  var tc=document.querySelector('.hud .tc'), s0=Date.now(); function p(x){return (x<10?'0':'')+x;}
+  setInterval(function(){ if(!tc) return; var d=(Date.now()-s0)/1000; tc.textContent='00:'+p(Math.floor(d/60)%60)+':'+p(Math.floor(d)%60)+':'+p(Math.floor((d%1)*24)); },42);
+});
+})();
+</script>
+<!-- Compteur de visites GoatCounter : remplacer CODE par le nom du compte -->
+<script>window.GC_CODE='CODE';if(GC_CODE!=='CODE'&&location.hostname.indexOf('marwantinhougga')>-1){var g=document.createElement('script');g.async=1;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+GC_CODE+'.goatcounter.com/count';document.head.appendChild(g);}</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mt" viewBox="0 0 108 86">
+    <path d="M10 80V8l36 44L82 8" fill="none" stroke="#c9a86a" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
+    <path d="M60 8h40M82 8v72" fill="none" stroke="#f3efe6" stroke-width="8" stroke-linecap="square"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="Marwan Tinhougga, accueil">
+      <img src="assets/mt.png" alt="" width="39" height="28">
+      <span>Marwan Tinhougga</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#demo" class="keep">Démo</a>
+      <a href="#filmographie">Filmo</a>
+      <a href="#realisation">Réalisation</a>
+      <a href="#festivals">Festivals</a>
+      <a href="#book">Book</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+  </div>
+  <nav class="menu-panel" id="menu" aria-label="Menu">
+    <div class="hud" aria-hidden="true"><span class="rec">REC</span><span class="tc">00:00:00:00</span><span>4K · 24 IPS</span></div><div class="cs" aria-hidden="true"><b>FEUILLE DE SERVICE</b>Production : Marwan Tinhougga · Jour 1<br>Lieu : marwantinhougga.com</div>
+    <a href="#demo"><small data-t="08:00">SCÈNE 1</small>Bande démo</a><a href="#filmographie"><small data-t="09:30">SCÈNE 2</small>Filmographie</a><a href="#realisation"><small data-t="11:00">SCÈNE 3</small>Derrière la caméra</a><a href="#festivals"><small data-t="13:30">SCÈNE 4</small>Festivals</a><a href="#book"><small data-t="15:00">SCÈNE 5</small>Book</a><a href="#a-propos"><small data-t="16:30">SCÈNE 6</small>À propos</a><a href="#contact"><small data-t="18:00">SCÈNE 7</small>Contact</a>
+  </nav>
+</header>
+<div class="clap" aria-hidden="true"><svg viewBox="-10 -45 140 160">
+<g class="arm"><rect x="4" y="30" width="112" height="16" rx="2" fill="#f3ead7"/><path d="M14 30l14 16M38 30l14 16M62 30l14 16M86 30l14 16" stroke="#14231b" stroke-width="9"/></g>
+<rect x="4" y="48" width="112" height="16" fill="#f3ead7"/><path d="M14 48l14 16M38 48l14 16M62 48l14 16M86 48l14 16" stroke="#14231b" stroke-width="9"/>
+<rect x="4" y="64" width="112" height="42" fill="#14231b" stroke="#c9a86a" stroke-width="2"/>
+<text x="60" y="82" fill="#c9a86a" font-size="7.5" text-anchor="middle" letter-spacing="1.2" font-family="sans-serif">MARWAN TINHOUGGA</text>
+<text x="60" y="98" fill="#f3ead7" font-size="8" text-anchor="middle" letter-spacing="2" font-family="sans-serif">SCÈNE 1 · PRISE 1</text></svg><div class="clap-txt"><span class="t1">MOTEUR…</span><span class="t2">ACTION !</span></div></div>
+<button class="to-top" aria-label="Revenir en haut">↑</button>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',function(){var els=document.querySelectorAll('.section-head, section .film, section figure, .book > a, .about, .contact-grid, .palmares, .dev');
+if(!('IntersectionObserver' in window)){return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(el){el.classList.add('rv');io.observe(el);});});
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('menu'),t=document.querySelector('.to-top');
+var c=document.querySelector('.clap'),m=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&window.__first){window.__startIntro=function(){c.classList.add('go');setTimeout(function(){c.classList.remove('go');},1700);};}b.onclick=function(){var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Fermer ✕':'Menu ☰';};
+p.onclick=function(e){if(e.target.tagName==='A'){p.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='Menu ☰';}};
+t.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+addEventListener('scroll',function(){t.classList.toggle('on',scrollY>900);},{passive:true});})();
+</script>
+
+<main>
+  <div class="hero" id="accueil">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1><span class="first">Marwan</span><span class="last">Tinhougga</span></h1>
+        <div class="roles"><span>Acteur</span><span>Réalisateur</span><span>Scénariste</span></div>
+        <p class="hero-lede">Franco-marocain, vu dans <em>Les Lionnes</em>, <em>Validé</em> et <em>Les K d'or</em>. Auteur, réalisateur et interprète du court métrage <em>Mourir, mourir ou mourir</em> : 29 festivals, 13 prix, dont deux prix du meilleur acteur.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#demo">Voir la bande démo</a>
+          <a class="btn ghost" href="#contact">Contacter mon agente</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/photos/hero.jpg" alt="Marwan Tinhougga en veste de cuir, sur un toit parisien" width="1120" height="1400" fetchpriority="high">
+        <figcaption>Représenté par Cruel Talent Agency</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Bande démo</span>
+        <h2>Le jeu, en images</h2>
+      </div>
+      <a class="video" href="https://youtu.be/7Ct9oHVAJKY" data-goatcounter-click="clic-bande-demo" target="_blank" rel="noopener" data-yt="7Ct9oHVAJKY" aria-label="Lire la bande démo sur YouTube">
+        <span class="poster"></span>
+        <span class="play"><i></i></span>
+        <span class="meta"><span><b>Bande démo</b></span><span>YouTube</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="filmographie">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Filmographie</span>
+        <h2>Le générique</h2>
+      </div>
+      <div class="soon">
+        <span class="label">Prochainement</span>
+        <div class="soon-items">
+          <div><b>Demain</b> <span class="role">Gardien d'immeuble</span><span class="who">Vincent Jamain · Lincoln TV · TF1</span></div>
+          <div><b>Bêtes de flic 2</b> <span class="role">Flic civil</span><span class="who">Nadège Loiseau · Dim Sum Entertainment · France 2 · 2027</span></div>
+        </div>
+      </div>
+      <div class="credits">
+        <div class="credit-group">
+          <h3>Séries</h3>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/paul.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Paul <small>Humoriste</small></span><span class="who">Antoine de Bary, Nathanaël Munnich · Iconoclast</span><span class="where">2026<i class="dot"> · </i><br>Prime Video</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/diplome.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Le Diplôme <small>Yacine Zouhir</small></span><span class="who">Philippe Lefebvre, Vianney Lebasque · Federation Studios</span><span class="where">2026<i class="dot"> · </i><br>TF1</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/lionnes.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Les Lionnes <small>Policier identification</small></span><span class="who">Olivier Rosemberg · Les Films Entre 2 et 4</span><span class="where">2026<i class="dot"> · </i><br>Netflix</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/13nov.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">13 novembre – Le choix de Sonia <small>Le Belge</small></span><span class="who">David André, Violette Lazard · Capa Presse</span><span class="where">2025<i class="dot"> · </i><br>France 2</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/valide.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Validé <small>Saison 3 · Collaborateur Apash Music</small></span><span class="who">Franck Gastambide · Mandarin Télévision</span><span class="where">2025<i class="dot"> · </i><br>Canal+</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/supermales.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Super Mâles <small>Collègue de Cédric</small></span><span class="who">Noémie Saglio · Grand Amour</span><span class="where">2025<i class="dot"> · </i><br>Netflix</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/maison.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">La Maison <small>Kader</small></span><span class="who">Fabrice Gobert · The Top Production</span><span class="where">2024<i class="dot"> · </i><br>Apple TV</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/miskina.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Miskina, la pauvre <small>Faux livreur</small></span><span class="who">Melha Bedia, Anthony Marciano · Quad Prod</span><span class="where">2024<i class="dot"> · </i><br>Prime Video</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/parisfallen.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Paris Has Fallen <small>Policier</small></span><span class="who">Oded Ruskin, Hans Herbots · Caroline Production</span><span class="where">2024<i class="dot"> · </i><br>Canal+</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/furies.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Furies <small>Homme inquiet</small></span><span class="who">Cédric Nicolas-Troyan · Empreinte Digitale</span><span class="where">2024<i class="dot"> · </i><br>Netflix</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/scenes.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Scènes de ménages <small>Ami de Jalil et Louise</small></span><span class="who">Jean-Eudes Monachon · Kabo</span><span class="where">2023<i class="dot"> · </i><br>M6</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/dinguerie.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">La Grande Dinguerie <small>Candidat « Toque Chef »</small></span><span class="who">Cartman · présenté par Issa Doumbia</span><span class="where">2022<i class="dot"> · </i><br>W9</span></div>
+        </div>
+        <div class="credit-group">
+          <h3>Long métrage &amp; téléfilm</h3>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/kdor.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Les K d'or <small>Employé du riad</small></span><span class="who">Jérémy Ferrari · Iconoclast</span><span class="where">2026<i class="dot"> · </i><br>Studiocanal</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/betes.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Bêtes de flic <small>Flic civil</small></span><span class="who">Slimane-Baptiste Berhoun · Dim Sum Entertainment</span><span class="where">2025<i class="dot"> · </i><br>France 2</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/anges.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Anges &amp; Cie <small>Touriste</small></span><span class="who">Vladimir Rodionov · Les Improductibles</span><span class="where">2025<i class="dot"> · </i><br>Universal</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/advitam.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Ad Vitam <small>Policier</small></span><span class="who">Rodolphe Lauga · Cabanes</span><span class="where">2025<i class="dot"> · </i><br>Netflix</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/souleymane.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">L'Histoire de Souleymane <small>Agent de l'OFPRA</small></span><span class="who">Boris Lojkine · Unité</span><span class="where">2024</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/yomama.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Yo Mama <small>Vigile</small></span><span class="who">Leïla Sy · Gaumont</span><span class="where">2023</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/ravissement.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Le Ravissement <small>Collègue de Milos</small></span><span class="who">Iris Kaltenbäck · Mact Productions</span><span class="where">2023</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/zad.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Une zone à défendre <small>Gendarme mobile</small></span><span class="who">Romain Cogitore · Chi-Fou-Mi Productions</span><span class="where">2023<i class="dot"> · </i><br>Disney+</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/farang.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Farang <small>Ouvrier</small></span><span class="who">Xavier Gens · Sameplayer</span><span class="where">2023</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/magie.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Comme par magie <small>Spectateur</small></span><span class="who">Christophe Barratier · MES Productions</span><span class="where">2023</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/novembre.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Novembre <small>Policier belge</small></span><span class="who">Cédric Jimenez · Recifilms</span><span class="where">2022</span></div>
+          <div class="credit has-poster"><img class="poster" src="assets/affiches/athena.jpg" alt="" loading="lazy" width="46" height="62"><span class="title">Athena <small>Homme du RAID</small></span><span class="who">Romain Gavras · Iconoclast</span><span class="where">2022<i class="dot"> · </i><br>Netflix</span></div>
+          <h3 class="sub">Publicité</h3>
+          <div class="credit"><span class="title">Intermarché <small>« Ces dimanches-là »</small></span><span class="who">Katia Lewkowicz · Grand Bazar · Agence Romance</span><span class="where">2026<i class="dot"> · </i><br>Spot TV national</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisation">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Réalisation &amp; écriture</span>
+        <h2>Derrière la caméra</h2>
+      </div>
+      <div class="film">
+        <a class="video" href="https://youtu.be/Ohzo3MMj8sE" data-goatcounter-click="clic-video-2" target="_blank" rel="noopener" data-yt="Ohzo3MMj8sE" aria-label="Lire Mourir, mourir ou mourir sur YouTube">
+          <span class="poster"></span>
+          <span class="play"><i></i></span>
+          <span class="meta"><span><b>Mourir, mourir ou mourir</b></span><span>YouTube</span></span>
+        </a>
+        <div class="film-info">
+          <h3>Mourir, mourir ou mourir</h3>
+          <p class="aka">A Life Bet · court métrage · 2024</p>
+          <div class="film-roles"><span>Scénario</span><span>Réalisation</span><span>Rôle d'Amir</span></div>
+          <p>Mon premier court métrage, écrit, réalisé et joué en autoproduction. Avec Julien Lemoine, Pier Ewudu et Saci Zaidi. Présenté au marché du film court de Clermont-Ferrand 2025.</p>
+          <div class="laurels">
+            <div><strong>29</strong><span>festivals</span></div>
+            <div><strong>13</strong><span>prix</span></div>
+            <div class="wide"><strong>Meilleur acteur ×2</strong><span>Red Movie Awards · Story.Land International Short Film Festival</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="palmares">
+        <h3>Palmarès</h3>
+        <ul>
+          <li><b>Meilleur acteur</b> Red Movie Awards</li>
+          <li><b>Meilleur rôle masculin</b> Story.Land International Short Film Festival</li>
+          <li><b>Meilleure réalisation</b> Chicago Feedback Film Festival</li>
+          <li><b>Meilleur réalisateur · Meilleur film narratif</b> Big Bear Little Film Festival</li>
+          <li><b>Meilleur scénario</b> Les Invizibles</li>
+          <li><b>Prix du public</b> Zagora International Film Festival</li>
+          <li><b>Meilleur très court métrage</b> London Art Film Awards</li>
+          <li><b>Meilleur court métrage</b> Luminaflicks</li>
+          <li><b>Meilleur drame très court</b> Alternative Film Festival Toronto</li>
+          <li><b>Meilleur drame 1 à 5 min</b> Couch Film Festival</li>
+        </ul>
+        <p>Mentions honorables au French Duck Film Festival (scénario original, micro-court). Sélections officielles, entre autres : Cannes Short Film Festival, Très Court International, Trans Africa, Gozo, Istanbul, Court en Champagne.</p>
+      </div>
+      <div class="dev">
+        <h3>En écriture</h3>
+        <ul>
+          <li><b>Hommes au foyer</b> <span>long métrage · comédie</span> Trois hommes au foyer se lancent dans une enquête sur leur mystérieux nouveau voisin, avec plus de bonne volonté que de compétences.</li>
+          <li><b>Bien intentionnée</b> <span>court métrage · comédie satirique</span> Une collègue « alliée » des causes sociales décide de sauver Yacine, et son zèle tourne à la catastrophe.</li>
+          <li><b>La belle rencontre</b> <span>court métrage · comédie romantique</span> Hicham et Maryam s'aiment, il reste l'étape redoutée de la rencontre avec les familles.</li>
+          <li><b>Qui est Charlie ?</b> <span>court métrage · comédie</span> Deux acteurs, même profil, même casting, même rôle. L'un est venu avec sa singularité. L'autre l'a laissée à la maison, avec son accent, son prénom et à peu près tout le reste.</li>
+          <li><b>Les Colocs indésirables</b> <span>mini web-série verticale · comédie</span> Il cherche un colocataire. À chaque épisode, un nouveau candidat débarque, pire que le précédent. Et toi, tu l'aurais gardé ?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="festivals">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">En festival</span>
+        <h2>Sur le tapis rouge</h2>
+      </div>
+      <div class="fest-head">
+        <h3>Zagora International Film Festival</h3>
+        <span>Maroc · novembre 2025 · <b class="prize">Prix du public</b> pour <em>Mourir, mourir ou mourir</em></span>
+      </div>
+      <div class="fest">
+        <figure><img src="assets/photos/zagora-01.jpg" alt="Arrivée sur le tapis rouge du festival de Zagora" loading="lazy" width="1600" height="1067" style="object-position: 62% 40%"><figcaption>Montée du tapis rouge<small>Photo : Yessine El Idrissi</small></figcaption></figure>
+        <figure><img src="assets/photos/zagora-02.jpg" alt="Photocall devant l'affiche du festival de Zagora" loading="lazy" width="800" height="1200" style="object-position: 50% 60%"><figcaption>Photocall</figcaption></figure>
+        <figure><img src="assets/photos/zagora-03.jpg" alt="Cérémonie de clôture sur la scène du festival de Zagora" loading="lazy" width="1200" height="800"><figcaption>Cérémonie de clôture</figcaption></figure>
+      </div>
+
+      <div class="fest-head">
+        <h3>Avant-première de <em>Paul</em></h3>
+        <span>Grand Rex, Paris · 29 septembre 2026 · Prime Video</span>
+      </div>
+      <div class="fest">
+        <figure><img src="assets/photos/paul-01.jpg" alt="Marwan Tinhougga sur le tapis rose devant le mur Paul, la série" loading="lazy" width="1050" height="1400" style="object-position: 50% 38%"><figcaption>Photocall au Grand Rex</figcaption></figure>
+        <figure><img src="assets/photos/paul-02.jpg" alt="Portrait souriant au photocall de Paul, la série" loading="lazy" width="800" height="533"><figcaption>Photocall</figcaption></figure>
+        <figure><img src="assets/photos/paul-03.jpg" alt="En pied au photocall de Paul, la série" loading="lazy" width="533" height="800" style="object-position: 50% 15%"><figcaption>Photocall</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Book</span>
+        <h2>Photos</h2>
+      </div>
+      <div class="book">
+        <a href="assets/photos/book-01.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-01.jpg" alt="Portrait intense, regard caméra, fond blanc" loading="lazy" width="800" height="1200"></a>
+        <a href="assets/photos/book-02.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-02.jpg" alt="Veste en cuir, main sur la bouche, en ville" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-03.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-03.jpg" alt="Chemise claire, au bord de l'eau" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-04.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-04.jpg" alt="Portrait souriant, t-shirt noir, fond blanc" loading="lazy" width="800" height="1200"></a>
+        <a href="assets/photos/book-05.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-05.jpg" alt="Veste en cuir, cage d'escalier vue d'en haut" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-06.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-06.jpg" alt="Allongé dans les herbes hautes, regard sombre" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-07.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-07.jpg" alt="T-shirt noir, au sol, lumière de nuit" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-08.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-08.jpg" alt="En équilibre sur une chaise, sous un pont" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-09.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-09.jpg" alt="Lunettes noires, adossé à un arbre" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-10.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-10.jpg" alt="Plongée serrée, regard caméra" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-11.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-11.jpg" alt="Assis dans l'ombre, derrière une grille" loading="lazy" width="960" height="1200"></a>
+        <a href="assets/photos/book-12.jpg" target="_blank" rel="noopener"><img src="assets/photos/book-12.jpg" alt="Vue d'en haut, regard sur la montre" loading="lazy" width="960" height="1200"></a>
+      </div>
+      <p class="book-note">Shooting 2026. Touchez une photo pour l'ouvrir en grand.</p>
+    </div>
+  </section>
+
+  <section id="a-propos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">À propos</span>
+        <h2>Parcours</h2>
+      </div>
+      <div class="about">
+        <div class="bio">
+          <p>Le cinéma, je suis arrivé tard. En 2021, je me retrouve sur le plateau d'<em>Athena</em> de Romain Gavras. Ce jour-là, quelque chose s'allume, et je ne suis jamais reparti.</p>
+          <p>Depuis, j'apprends sur le terrain : des ateliers, du coaching, et surtout des plateaux. <em>Les Lionnes</em>, <em>Validé</em>, <em>Le Diplôme</em>, <em>L'Histoire de Souleymane</em>, <em>Paul</em>… De rôle en rôle, j'apprends à faire exister un personnage en quelques répliques, et à le rendre vrai.</p>
+          <p>Franco-marocain, je parle français et arabe. J'aime les personnages qui ont du relief, qu'ils fassent rire ou qu'ils dérangent.</p>
+          <p>Et quand on ne m'écrit pas les rôles, je les écris. Mon premier court, <em>Mourir, mourir ou mourir</em>, a voyagé dans 29 festivals et en est revenu avec 13 prix, dont deux de meilleur acteur et le prix du public à Zagora. Aujourd'hui, j'écris une comédie en long métrage, <em>Hommes au foyer</em>, et d'autres courts, dont <em>Qui est Charlie ?</em>. Mon envie reste la même qu'au premier jour : raconter des histoires qui me tiennent à cœur, et qui restent.</p>
+        </div>
+        <aside class="sheet" aria-label="Fiche casting">
+          <h3>Fiche casting</h3>
+          <dl>
+            <div><dt>Basé à</dt><dd>Paris</dd></div>
+            <div><dt>Âge de jeu</dt><dd>30 – 45 ans</dd></div>
+            <div><dt>Origines</dt><dd>Française, origine marocaine</dd></div>
+            <div><dt>Taille</dt><dd>1,76 m</dd></div>
+            <div><dt>Tailles</dt><dd>Bas 42 · Veste 54 · Chemise 42 · Pull L · Pointure 44</dd></div>
+            <div><dt>Langues</dt><dd>Français et arabe (bilingue), anglais (B1)</dd></div>
+            <div><dt>Permis</dt><dd>B (voiture) et A (moto)</dd></div>
+            <div><dt>Compétences</dt><dd>Capoeira, football, maniement d'armes et techniques d'interpellation</dd></div>
+            <div><dt>Formation</dt><dd>Stage casting et technique de jeu, Paris (2022) · Stage Acting International, Paris (2021)</dd></div>
+          </dl>
+          <a class="btn ghost cv-btn" href="assets/CV-Marwan-Tinhougga.pdf" download data-goatcounter-click="clic-cv">Télécharger le CV (PDF)</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Contact</span>
+        <h2>Travaillons ensemble</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="card agent">
+          <span class="label">Agente</span>
+          <h3>Nathalie Myriam</h3>
+          <p>Cruel Talent Agency, pour les castings, rôles et disponibilités.</p>
+          <div class="line"><a href="mailto:nathalie@crueltalent.com" data-goatcounter-click="clic-mail-agente">nathalie@crueltalent.com</a><button class="copy" type="button" data-copy="nathalie@crueltalent.com">Copier</button></div>
+          <a class="btn small" href="https://www.crueltalent.com/fiction/marwan-tinhougga" target="_blank" rel="noopener">Ma fiche Cruel Talent</a>
+        </div>
+        <div class="card">
+          <span class="label">En direct</span>
+          <h3>Marwan Tinhougga</h3>
+          <p>Pour la réalisation, l'écriture et les projets personnels.</p>
+          <div class="line"><a href="mailto:marwan.tinhougga@gmail.com" data-goatcounter-click="clic-mail-direct">marwan.tinhougga@gmail.com</a><button class="copy" type="button" data-copy="marwan.tinhougga@gmail.com">Copier</button></div>
+          <div class="line"><a href="tel:+33662552531" data-goatcounter-click="clic-telephone">+33 6 62 55 25 31</a><button class="copy" type="button" data-copy="+33662552531">Copier</button></div>
+          <a class="btn small ghost" href="assets/marwan-tinhougga.vcf">Ajouter à mes contacts</a>
+        </div>
+      </div>
+      <div class="links">
+        <a class="btn small ghost" href="https://www.imdb.com/fr/name/nm14080433/" target="_blank" rel="noopener">IMDb</a>
+        <a class="btn small ghost" href="https://nawak.com/book/marwan-tinhougga140269" target="_blank" rel="noopener">Book Nawak</a>
+        <a class="btn small ghost" href="https://www.instagram.com/marwanactoff/" data-goatcounter-click="clic-instagram" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn small ghost" href="https://www.tiktok.com/@marwanactoff" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Marwan Tinhougga</span><span>Acteur · Réalisateur · Scénariste</span></div>
+</footer>
+
+<script>
+(function () {
+  // Sur le vrai site, les vidéos se lisent dans la page. Dans un aperçu intégré, elles s'ouvrent sur YouTube.
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  document.querySelectorAll('.video[data-yt]').forEach(function (el) {
+    var id = el.getAttribute('data-yt');
+    if (embedded) return;
+    el.querySelector('.poster').style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+    el.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = el.getAttribute('aria-label');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+      el.removeAttribute('href');
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var txt = b.getAttribute('data-copy');
+      var done = function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier'; }, 1600); };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(done, function () { select(b); });
+      } else { select(b); }
+    });
+  });
+  function select(b) {
+    var a = b.parentNode.querySelector('a');
+    var r = document.createRange(); r.selectNodeContents(a);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+})();
+</script>
+</body>
+</html>
